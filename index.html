@@ -31,6 +31,19 @@ p.t{margin:0}
 #lb.open{opacity:1;pointer-events:auto}
 #lb img{max-width:92vw;max-height:92vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);scale:.92;transition:scale .35s cubic-bezier(.2,.7,.2,1)}
 #lb.open img{scale:1}
+/* ---- positioning map: icon travels As is -> To Be along the arrow ---- */
+#pm img{position:absolute;display:block}
+#pm .pm-full{left:0;top:0;width:100%;height:100%}
+#pm .pm-tobe{left:68.359%;top:8.817%;width:28.809%;height:27.842%}
+#pm .pm-icon{left:76.611%;top:16.241%;width:12.354%;height:11.787%;opacity:0;will-change:transform,opacity}
+#pm .pm-path{position:absolute;left:33%;top:22%;width:50%;height:50%}
+#pm .pm-ghost{opacity:0}
+#pm.armed .pm-ghost{opacity:.22}
+#pm.armed .pm-line{clip-path:polygon(0 0,0 0,0 0)}
+#pm.armed .pm-tobe{opacity:0;scale:.86;transform-origin:50% 47.9%}
+#pm.landed .pm-tobe{opacity:1;scale:1;transition:opacity .6s ease-out,scale .7s cubic-bezier(.2,1.6,.4,1)}
+#pm-label span{transition:opacity .5s,translate .5s cubic-bezier(.2,.7,.2,1)}
+#pm-label.wait span{opacity:0;translate:0 10px;transition:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none;transition:none}.js .icon.in{animation:none}.hero-icon{transition:none}}
 #back{position:fixed;left:28px;top:24px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#442de3;font:600 15px/1 Pretendard,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(68,45,227,.18);border:1px solid rgba(68,45,227,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:55;transition:background .2s,color .2s,translate .2s}
 #back:hover,#back:focus-visible{background:#442de3;color:#fff;translate:-2px 0}
@@ -887,7 +900,14 @@ T멤버십 혜택도 빠르고 간편하게 이용하고 싶어 한다.
 </svg></div>
 <img class="n rv" alt="image 32" loading="lazy" decoding="async" src="assets/9dfb92163ca8a4776aeabaa0c629080916290fe9.png" style="left:147.12px;top:10855.65px;width:92.08px;height:92.08px;">
 <div class="n" data-name="Rectangle 58" style="left:103.12px;top:12029px;width:1714px;height:1289px;background-image:linear-gradient(rgba(248,247,255,1),rgba(248,247,255,1));background-size:auto;background-position:0 0;background-repeat:no-repeat;border-radius:187px 187px 187px 187px;box-shadow:0px 4px 4px 0px rgba(0,0,0,0.25);"></div>
-<img class="n rv" alt="Group 66" loading="lazy" decoding="async" src="assets/e31d8e3c1667d63345bca32f86609a0611266a00.png" style="left:432.67px;top:12197px;width:1023.67px;height:1077.37px;">
+<div class="n rv" id="pm" role="img" aria-label="포지셔닝 맵: T 멤버십이 복잡한 흐름·복잡한 레이아웃(As is)에서 간편화된 흐름·정돈된 레이아웃(To Be)으로 이동" style="left:432.67px;top:12197px;width:1023.67px;height:1077.37px;">
+<img class="pm-full" alt="" loading="lazy" decoding="async" src="assets/pm-base.webp">
+<img class="pm-tobe" alt="" loading="lazy" decoding="async" src="assets/pm-tobe.webp">
+<img class="pm-full pm-ghost" alt="" loading="lazy" decoding="async" src="assets/pm-arrow.webp">
+<img class="pm-full pm-line" alt="" loading="lazy" decoding="async" src="assets/pm-arrow.webp">
+<img class="pm-icon" alt="" loading="lazy" decoding="async" src="assets/pm-icon.webp">
+<i class="pm-path"></i>
+</div>
 <p class="n rv t" style="left:214.9px;top:12122px;width:214.78px;height:75px;font-family:'Pretendard',Pretendard,sans-serif;font-weight:400;font-size:20px;line-height:75px;color:rgba(0,0,0,1);text-align:center;white-space:pre;display:flex;justify-content:center;"><span>Positioning Map</span></p>
 <div class="n rv shot" data-name="IMG_2022 1" style="left:701.12px;top:10989px;width:202px;height:315px;background-image:url(assets/9fee3836ca6438203ffba9b56194fe114fcae80e.png);background-size:202px 437.93px;background-position:0px -122.7px;background-repeat:no-repeat;border-radius:20px 20px 20px 20px;box-shadow:4px 4px 12px 0px rgba(68,45,227,0.25);"></div>
 <div class="n rv" data-name="Line 4" style="left:889.51px;top:9451px;width:41.96px;height:0px;"><svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="41.9563" height="2" viewBox="0 0 41.9563 2" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1225,7 +1245,7 @@ T멤버십 혜택도 빠르고 간편하게 이용하고 싶어 한다.
 <div class="n rv shot" data-name="IMG_2181 1" style="left:701.12px;top:11546px;width:209px;height:327px;background-image:url(assets/345fbf5210c3922a08bf3a8ea702f0e8d850e5bc.png);background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:20px 20px 20px 20px;box-shadow:4px 4px 12px 0px rgba(68,45,227,0.25);"></div>
 <div class="n rv shot" data-name="IMG_2182 1" style="left:1560.12px;top:11586.79px;width:257px;height:270px;background-image:url(assets/8df10dbc89b2332f46254bc5e135b549beb96100.png);background-size:257.39px 484.14px;background-position:-0.2px 0px;background-repeat:no-repeat;border-radius:20px 20px 20px 20px;box-shadow:4px 4px 12px 0px rgba(68,45,227,0.25);"></div>
 <p class="n rv t" style="left:749.12px;top:13035px;width:44px;height:20px;font-family:'Pretendard',Pretendard,sans-serif;font-weight:500;font-size:20px;line-height:20px;color:rgba(68,45,227,1);text-align:center;white-space:pre;display:flex;justify-content:center;"><span>As is </span></p>
-<p class="n rv t" style="left:1256.12px;top:12518px;width:51px;height:20px;font-family:'Pretendard',Pretendard,sans-serif;font-weight:500;font-size:20px;line-height:20px;color:rgba(68,45,227,1);text-align:center;white-space:pre;display:flex;justify-content:center;"><span>To Be</span></p>
+<p id="pm-label" class="n rv t" style="left:1256.12px;top:12518px;width:51px;height:20px;font-family:'Pretendard',Pretendard,sans-serif;font-weight:500;font-size:20px;line-height:20px;color:rgba(68,45,227,1);text-align:center;white-space:pre;display:flex;justify-content:center;"><span>To Be</span></p>
 <div class="n rv icon" data-name="ChatGPT Image 2026년 5월 20일 오전 01_29_38 5" style="left:376px;top:18686.38px;width:332.77px;height:322.52px;transform-origin:0 0;transform:matrix(0.95,-0.32,0.32,0.95,0,0);opacity:0.7;background-image:url(assets/cb93f3844040c6b9d0a5d56678cf168110570497.png);background-size:1431.77px 954.51px;background-position:-367.26px -300.15px;background-repeat:no-repeat;"></div>
 <div class="n rv icon" data-name="ChatGPT Image 2026년 5월 20일 오전 01_29_38 8" style="left:1006.94px;top:16727px;width:367.27px;height:355.95px;transform-origin:0 0;transform:matrix(0.96,0.29,-0.29,0.96,0,0);opacity:0.7;background-image:url(assets/cb93f3844040c6b9d0a5d56678cf168110570497.png);background-size:1580.17px 1053.45px;background-position:-790.53px -320.02px;background-repeat:no-repeat;"></div>
 <div class="n rv icon" data-name="ChatGPT Image 2026년 5월 20일 오전 01_29_38 6" style="left:979.67px;top:19970px;width:379.47px;height:379.47px;transform-origin:0 0;transform:matrix(0.94,0.33,-0.33,0.94,0,0);opacity:0.7;background-image:url(assets/cb93f3844040c6b9d0a5d56678cf168110570497.png);background-size:1729.59px 1153.06px;background-position:-1294.94px -369.34px;background-repeat:no-repeat;"></div>
@@ -1310,6 +1330,35 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var els=document.querySelectorAll('.rv');
 els.forEach(function(e,i){var x=parseFloat(e.style.left)||0;e.style.setProperty('--d',(Math.max(0,Math.min(x,W))/W*0.35).toFixed(2)+'s');if(e.classList.contains('icon'))e.style.setProperty('--fd',(-(i%7)*0.8)+'s')});
 if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
+// positioning map: the icon follows the arrow from As is to To Be, replayed each time the map scrolls into view
+(function(){
+var pm=document.getElementById('pm'),label=document.getElementById('pm-label');
+if(!pm||reduce||!('IntersectionObserver' in window))return;
+var icon=pm.querySelector('.pm-icon'),line=pm.querySelector('.pm-line'),K=1023.67/2048,raf=0,playing=false;
+// image pixels: As is centre, two points on the arrow, To Be centre
+var P=[[675.5,1553.5],[872,1371],[1462,781],[1695,476.5]],DUR=2200;
+function at(t,i){var u=1-t;return u*u*u*P[0][i]+3*u*u*t*P[1][i]+3*u*t*t*P[2][i]+t*t*t*P[3][i]}
+function draw(t){
+var x=at(t,0),y=at(t,1);
+icon.style.transform='translate('+((x-P[3][0])*K)+'px,'+((y-P[3][1])*K)+'px) scale('+(.775+.225*t)+')';
+var cx=x*K,cy=y*K;function pt(a,b){return (cx+a)+'px '+(cy+b)+'px'}
+line.style.clipPath='polygon('+[pt(-2000,-2000),pt(2000,2000),pt(-1000,5000),pt(-5000,1000)].join(',')+')';
+}
+function reset(){cancelAnimationFrame(raf);playing=false;pm.classList.remove('landed');pm.classList.add('armed');label.classList.add('wait');icon.style.opacity=0;line.style.clipPath=''}
+function play(){
+if(playing)return;playing=true;var t0=0;
+raf=requestAnimationFrame(function step(now){
+if(!t0)t0=now+900; // let the map fade in first
+var p=Math.max(0,Math.min(1,(now-t0)/DUR)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+if(now>=t0){icon.style.opacity=.8+.2*e;draw(e)}
+if(p<1)raf=requestAnimationFrame(step);
+else{line.style.clipPath='none';pm.classList.add('landed');label.classList.remove('wait')}
+});
+}
+reset();
+new IntersectionObserver(function(es){if(es[es.length-1].intersectionRatio>=.75)play()},{threshold:[0,.75]}).observe(pm.querySelector('.pm-path'));
+new IntersectionObserver(function(es){if(!es[es.length-1].isIntersecting)reset()}).observe(pm);
+})();
 // progress bar + back to top
 function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;var p=h>0?scrollY/h:0;bar.style.transform='scaleX('+p+')';top.classList.toggle('show',scrollY>innerHeight*0.8)}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
